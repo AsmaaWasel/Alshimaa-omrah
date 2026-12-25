@@ -28,7 +28,7 @@
 
 .font-serif {
   font-family:
-    var(--font-calligraphy), var(--font-arabic), "Amiri", Georgia, serif;
+    var(--font-calligraphy), var(--font-arabic), Georgia, serif;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -50,11 +50,48 @@
   animation: whatsapp-pulse 2s infinite;
 }
 
+/* الصورة تدوب في الخلفية الغامقة: من تحت على الموبايل ومن الجنب على الشاشة الكبيرة */
+.hero-photo {
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, #000 55%, transparent);
+  }
+
+  [dir="ltr"] .hero-photo {
+    mask-image: linear-gradient(to left, #000 55%, transparent);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.slow-zoom {
+  animation: slow-zoom 14s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slow-zoom,
+  .whatsapp-pulse {
+    animation: none;
+  }
+}
+
 @theme inline {
+  --color-night: #1c0f08;
+  --color-gold: #e0ae55;
   --font-heading: var(--font-sans);
 
-  --font-sans: var(--font-arabic), var(--font-geist-sans), "Geist Fallback";
-  --font-mono: var(--font-geist-mono), "Geist Mono Fallback";
+  --font-sans: var(--font-arabic), system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -166,43 +203,6 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-  }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -229,16 +229,16 @@
     background-attachment: fixed;
   }
   .site-section,
-  main > section:not(#hero) {
+  main > section:not(#hero, #booking) {
     position: relative;
     isolation: isolate;
     background-color: color-mix(in oklab, var(--background) 88%, transparent);
   }
   .site-section:nth-of-type(even),
-  main > section:nth-child(even):not(#hero) {
+  main > section:nth-child(even):not(#hero, #booking) {
     background-color: color-mix(in oklab, var(--secondary) 28%, transparent);
   }
-  main > section:not(#hero)::before {
+  main > section:not(#hero, #booking)::before {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -252,6 +252,6 @@
     pointer-events: none;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
 }

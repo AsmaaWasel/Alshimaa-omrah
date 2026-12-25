@@ -2,111 +2,82 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { useSitePreferences } from "./site-preferences";
+import Logo from "./site/Logo";
+import { primaryButton, WhatsAppLink } from "./site/ui";
+
+export const NAV = [
+  { href: "/", label: { ar: "الرئيسية", en: "Home" } },
+  { href: "/vip", label: { ar: "باقة VIP", en: "VIP" } },
+  { href: "/economic", label: { ar: "الباقة الاقتصادية", en: "Economy" } },
+  { href: "/buses", label: { ar: "الباصات", en: "Buses" } },
+  { href: "/contact", label: { ar: "تواصل معنا", en: "Contact" } },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { locale, isDark, toggleLocale, toggleTheme } = useSitePreferences();
-  const isArabic = locale === "ar";
-  const links = isArabic
-    ? [
-        { label: "الرئيسية", href: "/" },
-        { label: "عروض VIP", href: "/vip" },
-        { label: "العروض الاقتصادية", href: "/economic" },
-        { label: "الباصات", href: "/buses" },
-        { label: "تواصل معنا", href: "/contact" },
-      ]
-    : [
-        { label: "Home", href: "/" },
-        { label: "VIP Offers", href: "/vip" },
-        { label: "Economy", href: "/economic" },
-        { label: "Buses", href: "/buses" },
-        { label: "Contact", href: "/contact" },
-      ];
+  const pathname = usePathname();
+  const { locale, toggleLocale, t } = useSitePreferences();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
+    <header className="sticky top-0 z-50 border-b border-primary/15 bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:h-[76px] lg:px-8">
         <Link
           href="/"
           className="flex items-center gap-3"
           onClick={() => setIsOpen(false)}
         >
-          <div className="relative size-12 overflow-hidden rounded-full border-2 border-primary bg-card p-0.5">
-            <Image
-              src="/logo.jpg"
-              alt="قافلة الشيماء"
-              fill
-              className="rounded-full object-cover"
-            />
-          </div>
-          <div className="hidden sm:block">
-            <p className="font-serif text-xl font-bold text-primary">
-              قافلة الشيماء
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {isArabic
-                ? "لخدمات المعتمرين والزوار"
-                : "Umrah & visitor services"}
-            </p>
-          </div>
+          <Logo className="h-12 w-auto lg:h-[58px]" />
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex">
-          {links.map((link) => (
+        <nav className="hidden items-center gap-6 lg:flex">
+          {NAV.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-semibold text-muted-foreground transition hover:text-primary"
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="font-semibold text-muted-foreground transition-colors hover:text-primary aria-[current=page]:text-primary"
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={toggleLocale}
-            className="rounded-full border border-border px-3 py-2 text-xs font-bold text-muted-foreground transition hover:border-primary hover:text-primary"
+            className="min-h-11 rounded-full border border-primary/25 px-4 text-sm font-bold text-primary"
           >
-            {isArabic ? "EN" : "عربي"}
+            {locale === "ar" ? "EN" : "عربي"}
           </button>
-          {/* <button
-            aria-label={isDark ? "Light mode" : "Dark mode"}
-            onClick={toggleTheme}
-            className="rounded-full border border-border p-2 text-primary transition hover:bg-primary hover:text-primary-foreground"
-          >
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button> */}
-          <a
-            href="https://wa.me/966563591198"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 lg:flex"
-          >
-            <FaWhatsapp />
-            {isArabic ? "احجز عبر واتساب" : "Book on WhatsApp"}
-          </a>
+          <div className="hidden lg:block">
+            <WhatsAppLink
+              label={{ ar: "احجز عبر واتساب", en: "Book on WhatsApp" }}
+              className={primaryButton}
+            />
+          </div>
           <button
             type="button"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={t({ ar: "القائمة", en: "Menu" })}
+            aria-expanded={isOpen}
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-full border border-border p-2 text-primary lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-primary/25 text-primary lg:hidden"
           >
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
       </div>
       {isOpen && (
-        <nav className="flex flex-col gap-1 border-t border-border bg-background px-6 py-4 lg:hidden">
-          {links.map((link) => (
+        <nav className="flex flex-col border-t border-primary/15 bg-background px-5 py-3 lg:hidden">
+          {NAV.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="rounded-xl px-4 py-3 font-semibold text-muted-foreground hover:bg-muted hover:text-primary"
+              className="py-3 font-semibold"
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
         </nav>

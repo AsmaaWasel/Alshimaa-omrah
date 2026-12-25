@@ -119,16 +119,20 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-muted-foreground" dir="rtl">
-          {isSignUp ? "لديك حساب بالفعل؟ " : "ليس لديك حساب؟ "}
-
-          <Link
-            href={isSignUp ? "/sign-in" : "/sign-up"}
-            className="font-medium text-foreground underline-offset-4 hover:underline"
+        {isSignUp && (
+          <p
+            className="mt-6 text-center text-sm text-muted-foreground"
+            dir="rtl"
           >
-            {isSignUp ? "تسجيل الدخول" : "إنشاء حساب"}
-          </Link>
-        </p>
+            لديك حساب بالفعل؟{" "}
+            <Link
+              href="/sign-in"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              تسجيل الدخول
+            </Link>
+          </p>
+        )}
       </Card>
     </main>
   );

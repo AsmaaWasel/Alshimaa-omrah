@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { Cairo, Amiri } from "next/font/google";
+import { Cairo, Aref_Ruqaa } from "next/font/google";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-arabic",
 });
-const amiri = Amiri({
+const arefRuqaa = Aref_Ruqaa({
   subsets: ["arabic", "latin"],
   weight: ["400", "700"],
   variable: "--font-calligraphy",
 });
 
 export const metadata: Metadata = {
-  title: "قافلة الشيماء | رحلة مكة والعمرة",
-  description: "رحلات عمرة وإقامة مميزة من الرياض إلى مكة والمدينة.",
+  metadataBase: new URL("https://alshimaa-omrah.com"),
+  title: "قافلة الشيماء",
 };
 
 export default function RootLayout({
@@ -24,7 +24,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${cairo.variable} ${arefRuqaa.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <head>
         <Script id="google-tag-manager" strategy="beforeInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -34,7 +39,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-TMS76KV6');`}
         </Script>
       </head>
-      <body className={`${cairo.variable} ${amiri.variable}`}>
+      <body>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-TMS76KV6"

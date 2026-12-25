@@ -58,6 +58,8 @@ export const auth = betterAuth({
   baseURL: getBaseURL(),
   emailAndPassword: {
     enabled: true,
+    // التسجيل مقفول. لإضافة حساب جديد: ALLOW_SIGN_UP=true مؤقتًا
+    disableSignUp: process.env.ALLOW_SIGN_UP !== "true",
     autoSignIn: true,
   },
   trustedOrigins: getTrustedOrigins(),

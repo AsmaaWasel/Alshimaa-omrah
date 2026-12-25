@@ -2,28 +2,11 @@
 
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { uploadFile } from "@/lib/upload";
 import { buses, busImages, busVideos } from "@/lib/db/schema";
 import { and, desc, eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-
-async function uploadFile(file: File) {
-  const data = new FormData();
-  data.append("file", file);
-
-  const response = await fetch(`${process.env.BETTER_AUTH_URL}/api/upload`, {
-    method: "POST",
-    body: data,
-  });
-
-  if (!response.ok) {
-    throw new Error("Upload failed");
-  }
-
-  const result = await response.json();
-
-  return result.url as string;
-}
 
 async function getUserId() {
   const session = await auth.api.getSession({

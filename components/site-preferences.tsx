@@ -1,26 +1,23 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import type { Locale, Text } from "@/lib/site";
 
-type Locale = "ar" | "en";
 type Preferences = {
   locale: Locale;
   toggleLocale: () => void;
-  toggleTheme: () => void;
-  isDark: boolean;
+  t: (text: Text) => string;
 };
 
 const PreferencesContext = createContext<Preferences | null>(null);
 
 export function SitePreferences({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("ar");
-  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [locale, isDark]);
+  }, [locale]);
 
   return (
     <PreferencesContext.Provider
@@ -28,8 +25,7 @@ export function SitePreferences({ children }: { children: React.ReactNode }) {
         locale,
         toggleLocale: () =>
           setLocale((value) => (value === "ar" ? "en" : "ar")),
-        toggleTheme: () => setIsDark((value) => !value),
-        isDark,
+        t: (text) => text[locale],
       }}
     >
       {children}
