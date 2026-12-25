@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 import cloudinary from "@/lib/cloudinary";
 
 export async function POST(req: Request) {
   try {
+    const session = await auth.api.getSession({ headers: req.headers });
+
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const formData = await req.formData();
 
     const file = formData.get("file") as File;
