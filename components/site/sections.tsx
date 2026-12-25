@@ -48,7 +48,7 @@ export function Packages({ except }: { except?: PackageId }) {
               />
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-serif text-2xl font-bold text-primary">
+              <h3 className="text-xl font-bold text-primary">
                 {t(item.name)}
               </h3>
               <dl className="mt-3 flex-1 divide-y divide-primary/10">
@@ -92,6 +92,73 @@ export function Packages({ except }: { except?: PackageId }) {
   );
 }
 
+const DESTINATIONS = [
+  {
+    href: "/vip",
+    image: "/photos/makkah.jpg",
+    position: "object-[50%_88%]",
+    name: { ar: "مكة المكرمة", en: "Makkah" },
+    text: {
+      ar: "وجهة كل باقاتنا، مع السكن أو بمقعد الباص فقط.",
+      en: "The destination of every package, with a hotel or just a bus seat.",
+    },
+    alt: {
+      ar: "الكعبة المشرفة والمعتمرون في صحن المطاف وبرج الساعة",
+      en: "The Kaaba, pilgrims in the mataf and the clock tower",
+    },
+  },
+  {
+    href: "/economic",
+    image: "/photos/madinah.jpg",
+    position: "object-center",
+    name: { ar: "المدينة المنورة", en: "Madinah" },
+    text: {
+      ar: "زيارة تضيفها للباقة الاقتصادية بـ10 ريالات للمقعد.",
+      en: "A visit you can add to the economy package for 10 SAR per seat.",
+    },
+    alt: {
+      ar: "القبة الخضراء ومآذن المسجد النبوي وقت الغروب",
+      en: "The green dome and minarets of the Prophet's Mosque at sunset",
+    },
+  },
+];
+
+export function Destinations() {
+  const { t } = useSitePreferences();
+  return (
+    <Section title={{ ar: "إلى أين نأخذك؟", en: "Where we take you" }}>
+      <div className="grid gap-5 md:grid-cols-2">
+        {DESTINATIONS.map((item, index) => (
+          <Rise key={item.href} delay={index * 0.08}>
+            <Link
+              href={item.href}
+              className="group block overflow-hidden rounded-3xl border border-primary/15 bg-card shadow-sm"
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={t(item.alt)}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-105 ${item.position}`}
+                />
+              </span>
+              <span className="block p-5">
+                <span className="block font-serif text-3xl font-bold leading-normal text-primary">
+                  {t(item.name)}
+                </span>
+                <span className="mt-1 block leading-7 text-muted-foreground">
+                  {t(item.text)}
+                </span>
+              </span>
+            </Link>
+          </Rise>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function HotelCards({ hotels }: { hotels: Hotel[] }) {
   const { t } = useSitePreferences();
   return (
@@ -106,7 +173,7 @@ function HotelCards({ hotels }: { hotels: Hotel[] }) {
         >
           <Gallery media={hotel.media} name={t(hotel.name)} />
           <div className="p-3 pt-4">
-            <h3 className="font-serif text-2xl font-bold text-primary">
+            <h3 className="text-xl font-bold text-primary">
               {t(hotel.name)}
             </h3>
             <p className="mt-1 leading-7 text-muted-foreground">
@@ -191,7 +258,7 @@ export function Buses({ only }: { only?: "vip" | "economic" }) {
           >
             <Gallery media={bus.media} name={t(bus.name)} />
             <div className="p-3 pt-4">
-              <h3 className="font-serif text-2xl font-bold text-primary">
+              <h3 className="text-xl font-bold text-primary">
                 {t(bus.name)}
               </h3>
               <p className="mt-1 text-lg leading-8 text-muted-foreground">

@@ -70,6 +70,7 @@ export default function Booking({ initial = "vip" }: { initial?: PackageId }) {
   return (
     <Section
       id="booking"
+      dark
       title={{ ar: "احجز رحلتك", en: "Book your trip" }}
       text={{
         ar: "حدد التفاصيل ونجهز لك رسالة واتساب. نرد عليك بالسعر والمقاعد المتاحة، بدون دفع مسبق.",

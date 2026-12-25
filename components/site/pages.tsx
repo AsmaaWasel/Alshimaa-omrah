@@ -10,7 +10,8 @@ import { Buses, Hotels, Included, Packages } from "./sections";
 import {
   CallLink,
   PageHeader,
-  primaryButton,
+  darkButton,
+  goldButton,
   Rise,
   Section,
   WhatsAppLink,
@@ -19,7 +20,7 @@ import {
 function BookButton() {
   const { t } = useSitePreferences();
   return (
-    <a href="#booking" className={primaryButton}>
+    <a href="#booking" className={goldButton}>
       {t({ ar: "احجز الآن", en: "Book now" })}
     </a>
   );
@@ -38,7 +39,7 @@ export function VipPage() {
         imageAlt={{ ar: "مقاعد باص VIP", en: "VIP bus seats" }}
       >
         <BookButton />
-        <CallLink />
+        <CallLink className={darkButton} />
       </PageHeader>
       <Hotels tier="vip" />
       <Buses only="vip" />
@@ -82,7 +83,7 @@ export function EconomicPage() {
         imageAlt={{ ar: "غرفة في فندق بارك رويال", en: "Room at Park Royal" }}
       >
         <BookButton />
-        <CallLink />
+        <CallLink className={darkButton} />
       </PageHeader>
       <Hotels tier="economic" />
       <Buses only="economic" />
@@ -134,7 +135,7 @@ export function BusesPage() {
         imageAlt={{ ar: "مقاعد الباص السياحي", en: "Tourist bus seats" }}
       >
         <BookButton />
-        <CallLink />
+        <CallLink className={darkButton} />
       </PageHeader>
       <Buses />
       <Section
@@ -175,8 +176,11 @@ export function ContactPage() {
         image="/voco/reception-voco.jpeg"
         imageAlt={{ ar: "استقبال فندق فوكو مكة", en: "voco Makkah reception" }}
       >
-        <WhatsAppLink label={{ ar: "راسلنا على واتساب", en: "WhatsApp us" }} />
-        <CallLink />
+        <WhatsAppLink
+          label={{ ar: "راسلنا على واتساب", en: "WhatsApp us" }}
+          className={goldButton}
+        />
+        <CallLink className={darkButton} />
       </PageHeader>
       <Section title={{ ar: "بيانات التواصل", en: "Contact details" }}>
         <Rise className="grid gap-4 md:grid-cols-2">

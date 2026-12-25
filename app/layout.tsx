@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { Cairo, Amiri } from "next/font/google";
+import { Cairo, Aref_Ruqaa } from "next/font/google";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-arabic",
 });
-const amiri = Amiri({
+const arefRuqaa = Aref_Ruqaa({
   subsets: ["arabic", "latin"],
   weight: ["400", "700"],
   variable: "--font-calligraphy",
@@ -27,7 +27,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${cairo.variable} ${amiri.variable}`}
+      className={`${cairo.variable} ${arefRuqaa.variable}`}
       data-scroll-behavior="smooth"
     >
       <head>

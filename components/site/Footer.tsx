@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import { PHONE, PHONE_DISPLAY, SOCIAL } from "@/lib/site";
 import { useSitePreferences } from "@/components/site-preferences";
 import { NAV } from "@/components/navbar";
+import Logo from "./Logo";
 
 const social = [
   { name: "Instagram", href: SOCIAL.instagram, icon: FaInstagram },
@@ -35,27 +35,16 @@ export function SocialLinks() {
 export default function Footer() {
   const { t } = useSitePreferences();
   return (
-    <footer className="bg-[#3d2818] pb-28 text-[#f7ecdc] md:pb-10">
+    <footer className="border-t border-[#f0dfc4]/15 bg-night pb-28 text-[#f7ecdc] md:pb-10">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-3 lg:px-8">
-        <div className="flex items-start gap-4">
-          <Image
-            src="/logo.jpg"
-            alt=""
-            width={72}
-            height={72}
-            className="rounded-2xl"
-          />
-          <div>
-            <p className="font-serif text-2xl font-bold">
-              {t({ ar: "قافلة الشيماء", en: "Al-Shaimaa Convoy" })}
-            </p>
-            <p className="mt-1 text-sm leading-7 opacity-85">
-              {t({
-                ar: "لخدمات المعتمرين والزوار، الرياض، حي البطحاء",
-                en: "Umrah and visitor services, Al-Batha, Riyadh",
-              })}
-            </p>
-          </div>
+        <div>
+          <Logo light className="h-24 w-auto" />
+          <p className="mt-4 text-sm leading-7 opacity-85">
+            {t({
+              ar: "عمرة من الرياض، حي البطحاء",
+              en: "Umrah from Al-Batha, Riyadh",
+            })}
+          </p>
         </div>
         <nav className="grid grid-cols-2 content-start gap-x-6">
           {NAV.map((link) => (
@@ -81,7 +70,7 @@ export default function Footer() {
       </div>
       <p className="px-5 text-center text-sm opacity-75">
         {t({
-          ar: "© 2026 الشيماء لخدمات العمرة والزوار. جميع الحقوق محفوظة.",
+          ar: "© 2026 قافلة الشيماء لخدمات المعتمرين والزوار. جميع الحقوق محفوظة.",
           en: "© 2026 Al-Shaimaa for Umrah and visitor services. All rights reserved.",
         })}
       </p>

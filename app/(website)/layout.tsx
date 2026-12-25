@@ -18,9 +18,9 @@ export default function WebsiteLayout({
           "@type": "TravelAgency",
           "@id": `${SITE_URL}/#agency`,
           name: "قافلة الشيماء",
-          alternateName: "الشيماء لخدمات العمرة والزوار",
+          alternateName: "قافلة الشيماء لخدمات المعتمرين والزوار",
           url: SITE_URL,
-          logo: `${SITE_URL}/logo.jpg`,
+          logo: `${SITE_URL}/brand/logo-square.png`,
           image: `${SITE_URL}/og-image.jpg`,
           telephone: PHONE,
           address: {

@@ -1,6 +1,6 @@
 import Booking from "@/components/site/Booking";
 import Hero from "@/components/site/Hero";
-import { Buses, FAQ, Hotels, Packages } from "@/components/site/sections";
+import { Buses, Destinations, FAQ, Hotels, Packages } from "@/components/site/sections";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { FAQS } from "@/lib/site";
 
@@ -26,6 +26,7 @@ export default function Page() {
       />
       <Hero />
       <Packages />
+      <Destinations />
       <Hotels />
       <Buses />
       <Booking />

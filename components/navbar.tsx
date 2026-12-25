@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useSitePreferences } from "./site-preferences";
+import Logo from "./site/Logo";
 import { primaryButton, WhatsAppLink } from "./site/ui";
 
 export const NAV = [
@@ -29,25 +29,7 @@ export default function Navbar() {
           className="flex items-center gap-3"
           onClick={() => setIsOpen(false)}
         >
-          <Image
-            src="/logo.jpg"
-            alt=""
-            width={48}
-            height={48}
-            priority
-            className="rounded-full border-2 border-primary"
-          />
-          <span>
-            <span className="block font-serif text-xl font-bold leading-tight text-primary">
-              {t({ ar: "قافلة الشيماء", en: "Al-Shaimaa" })}
-            </span>
-            <span className="block text-xs text-muted-foreground">
-              {t({
-                ar: "لخدمات المعتمرين والزوار",
-                en: "Umrah & visitor services",
-              })}
-            </span>
-          </span>
+          <Logo className="h-12 w-auto lg:h-[58px]" />
         </Link>
         <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((link) => (

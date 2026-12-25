@@ -12,6 +12,9 @@ const button =
 export const primaryButton = `${button} bg-primary text-primary-foreground hover:bg-primary/90`;
 export const outlineButton = `${button} border border-primary/35 bg-card text-primary hover:border-primary`;
 
+export const goldButton = `${button} bg-gold text-night hover:bg-[#edbf6c]`;
+export const darkButton = `${button} border border-[#f0dfc4]/50 text-[#fff8ec] hover:border-[#fff8ec]`;
+
 export function WhatsAppLink({
   message = GREETING,
   label,
@@ -49,22 +52,27 @@ export function Section({
   id,
   title,
   text,
+  dark = false,
   children,
 }: {
   id?: string;
   title: Text;
   text?: Text;
+  dark?: boolean;
   children: React.ReactNode;
 }) {
   const { t } = useSitePreferences();
   return (
-    <section id={id} className="scroll-mt-20 py-12 lg:py-16">
+    <section
+      id={id}
+      className={`scroll-mt-16 py-12 lg:py-16 ${dark ? "bg-night" : ""}`}
+    >
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
-        <h2 className="font-serif text-3xl font-bold text-foreground md:text-4xl">
+        <h2 className={`font-serif text-[2rem] font-bold leading-normal md:text-[2.6rem] ${dark ? "text-[#fff8ec]" : "text-foreground"}`}>
           {t(title)}
         </h2>
         {text && (
-          <p className="mt-2 max-w-2xl leading-8 text-muted-foreground">
+          <p className={`mt-2 max-w-2xl leading-8 ${dark ? "text-[#f0dfc4]" : "text-muted-foreground"}`}>
             {t(text)}
           </p>
         )}
@@ -113,25 +121,28 @@ export function PageHeader({
 }) {
   const { t } = useSitePreferences();
   return (
-    <section id="hero" className="relative isolate overflow-hidden">
-      <div className="islamic-pattern absolute inset-0 -z-10 opacity-40" />
+    <section
+      id="hero"
+      className="relative isolate overflow-hidden bg-night text-[#fff8ec]"
+    >
+      <div className="islamic-pattern absolute inset-0 -z-10 opacity-50" />
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
         <div>
           <Link
             href="/"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="text-sm font-semibold text-gold hover:underline"
           >
             {t({ ar: "الرئيسية", en: "Home" })}
           </Link>
-          <h1 className="mt-3 font-serif text-4xl font-bold leading-snug text-foreground lg:text-5xl lg:leading-snug">
+          <h1 className="mt-3 font-serif text-4xl font-bold leading-normal lg:text-5xl lg:leading-normal">
             {t(title)}
           </h1>
-          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+          <p className="mt-4 text-lg leading-8 text-[#f0dfc4]">
             {t(text)}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">{children}</div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-8 border-card shadow-xl">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl">
           <HeroImage src={image} alt={t(imageAlt)} />
         </div>
       </div>
@@ -145,7 +156,7 @@ export function HeroImage({ src, alt }: { src: string; alt: string }) {
       src={src}
       alt={alt}
       fill
-      priority
+      preload
       sizes="(max-width: 768px) 100vw, 560px"
       className="slow-zoom object-cover"
     />

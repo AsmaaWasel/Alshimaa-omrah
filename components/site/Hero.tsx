@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useSitePreferences } from "@/components/site-preferences";
-import { HeroImage, outlineButton, primaryButton, WhatsAppLink } from "./ui";
+import { darkButton, goldButton, WhatsAppLink } from "./ui";
 
 const facts = [
   {
@@ -25,58 +26,59 @@ const facts = [
 export default function Hero() {
   const { t } = useSitePreferences();
   return (
-    <section id="hero" className="relative isolate overflow-hidden">
-      <div className="islamic-pattern absolute inset-0 -z-10 opacity-40" />
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-8 md:grid-cols-[1.1fr_.9fr] lg:gap-14 lg:px-8 lg:py-12">
-        <div>
-          <p
-            aria-hidden
-            className="font-serif text-6xl leading-none text-primary sm:text-8xl"
-          >
-            مكة
-          </p>
-          <h1 className="mt-4 text-3xl font-bold leading-snug sm:text-5xl sm:leading-snug">
-            {t({
-              ar: "عمرتك من الرياض تبدأ براحة وطمأنينة",
-              en: "Your Umrah from Riyadh begins with comfort",
-            })}
-          </h1>
-          <p className="mt-4 max-w-xl text-lg leading-8 text-muted-foreground">
-            {t({
-              ar: "قافلة الشيماء ترتب لك الباص والفندق في مكة. شاهد صور الباصات والغرف، واختر ما يناسبك.",
-              en: "Al-Shaimaa arranges your bus and your hotel in Makkah. See the buses and the rooms, then choose.",
-            })}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#booking" className={primaryButton}>
-              {t({ ar: "احجز رحلتك", en: "Book your trip" })}
-            </a>
-            <WhatsAppLink
-              label={{ ar: "اسأل على واتساب", en: "Ask on WhatsApp" }}
-              className={outlineButton}
-            />
-          </div>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-8 border-card shadow-xl md:aspect-[4/5]">
-          <HeroImage
-            src="/haram.jpg"
+    <section id="hero" className="relative z-10">
+      <div className="relative isolate overflow-hidden bg-night text-[#fff8ec]">
+        <div className="hero-photo relative h-[46svh] min-h-72 overflow-hidden md:absolute md:inset-y-0 md:end-0 md:-z-10 md:h-auto md:w-[56%]">
+          <Image
+            src="/photos/haram-arch.jpg"
             alt={t({
-              ar: "الكعبة المشرفة في المسجد الحرام وقت الغروب",
-              en: "The Kaaba in the Grand Mosque at sunset",
+              ar: "الكعبة المشرفة من خلف قوس في المسجد الحرام وقت الغروب",
+              en: "The Kaaba seen through an arch of the Grand Mosque at sunset",
             })}
+            fill
+            preload
+            sizes="(max-width: 768px) 100vw, 60vw"
+            className="slow-zoom object-cover object-[50%_42%]"
           />
         </div>
-      </div>
-      <dl className="mx-auto mb-8 grid max-w-6xl grid-cols-2 gap-y-5 border-y border-primary/20 px-5 py-5 md:grid-cols-4 lg:px-8">
-        {facts.map((fact) => (
-          <div key={fact.label.en} className="flex flex-col-reverse">
-            <dt className="text-sm text-muted-foreground">{t(fact.label)}</dt>
-            <dd className="text-lg font-bold text-primary md:text-xl">
-              {t(fact.value)}
-            </dd>
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <div className="relative -mt-10 pb-20 md:mt-0 md:flex md:min-h-[34rem] md:w-1/2 md:flex-col md:justify-center md:py-20 lg:min-h-[38rem]">
+            <h1 className="font-serif text-[2.6rem] font-bold leading-[1.45] sm:text-5xl sm:leading-[1.45] lg:text-6xl lg:leading-[1.45]">
+              {t({
+                ar: "عمرتك من الرياض تبدأ براحة وطمأنينة",
+                en: "Your Umrah from Riyadh begins with comfort",
+              })}
+            </h1>
+            <p className="mt-4 max-w-lg text-lg leading-8 text-[#f0dfc4]">
+              {t({
+                ar: "قافلة الشيماء ترتب لك الباص والفندق في مكة. شاهد صور الباصات والغرف، واختر ما يناسبك.",
+                en: "Al-Shaimaa arranges your bus and your hotel in Makkah. See the buses and the rooms, then choose.",
+              })}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#booking" className={goldButton}>
+                {t({ ar: "احجز رحلتك", en: "Book your trip" })}
+              </a>
+              <WhatsAppLink
+                label={{ ar: "اسأل على واتساب", en: "Ask on WhatsApp" }}
+                className={darkButton}
+              />
+            </div>
           </div>
-        ))}
-      </dl>
+        </div>
+      </div>
+      <div className="relative mx-auto -mt-10 max-w-6xl px-5 lg:px-8">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 rounded-3xl bg-card p-5 shadow-lg md:grid-cols-4 md:p-7">
+          {facts.map((fact) => (
+            <div key={fact.label.en} className="flex flex-col-reverse">
+              <dt className="text-sm text-muted-foreground">{t(fact.label)}</dt>
+              <dd className="text-lg font-bold text-primary md:text-xl">
+                {t(fact.value)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

@@ -28,7 +28,7 @@
 
 .font-serif {
   font-family:
-    var(--font-calligraphy), var(--font-arabic), "Amiri", Georgia, serif;
+    var(--font-calligraphy), var(--font-arabic), Georgia, serif;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -48,6 +48,21 @@
 
 .whatsapp-pulse {
   animation: whatsapp-pulse 2s infinite;
+}
+
+/* الصورة تدوب في الخلفية الغامقة: من تحت على الموبايل ومن الجنب على الشاشة الكبيرة */
+.hero-photo {
+  mask-image: linear-gradient(to bottom, #000 62%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, #000 55%, transparent);
+  }
+
+  [dir="ltr"] .hero-photo {
+    mask-image: linear-gradient(to left, #000 55%, transparent);
+  }
 }
 
 @keyframes slow-zoom {
@@ -71,6 +86,8 @@
 }
 
 @theme inline {
+  --color-night: #1c0f08;
+  --color-gold: #e0ae55;
   --font-heading: var(--font-sans);
 
   --font-sans: var(--font-arabic), system-ui, sans-serif;
@@ -212,16 +229,16 @@
     background-attachment: fixed;
   }
   .site-section,
-  main > section:not(#hero) {
+  main > section:not(#hero, #booking) {
     position: relative;
     isolation: isolate;
     background-color: color-mix(in oklab, var(--background) 88%, transparent);
   }
   .site-section:nth-of-type(even),
-  main > section:nth-child(even):not(#hero) {
+  main > section:nth-child(even):not(#hero, #booking) {
     background-color: color-mix(in oklab, var(--secondary) 28%, transparent);
   }
-  main > section:not(#hero)::before {
+  main > section:not(#hero, #booking)::before {
     position: absolute;
     inset: 0;
     z-index: -1;
